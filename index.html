@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professeur Zin Eddine | الأستاذ زين الدين</title>
+    <meta name="description" content="Resources for BEM and BAC students in Mathematics, Physics, and Informatics.">
+    
+    <!-- Fonts: Cairo for Arabic, Inter for English -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            bgPrimary: '#050B14',
+                            bgSecondary: '#081525',
+                            card: '#0D1B2A',
+                            accentPrimary: '#00B7FF',
+                            accentSecondary: '#67DFFF',
+                            text: '#FFFFFF',
+                            textSecondary: '#AAB7C7',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Cairo', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Language Toggle Logic */
+        html[lang="ar"] .lang-en { display: none !important; }
+        html[lang="en"] .lang-ar { display: none !important; }
+        
+        /* Smooth Scrolling */
+        html { scroll-behavior: smooth; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #050B14; }
+        ::-webkit-scrollbar-thumb { background: #00B7FF; border-radius: 4px; }
+
+        /* Glassmorphism */
+        .glass-card {
+            background: rgba(13, 27, 42, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 183, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-brand-bgPrimary text-brand-text font-sans selection:bg-brand-accentPrimary selection:text-white relative">
+
+    <!-- NAVIGATION -->
+    <nav class="fixed w-full z-50 bg-brand-bgPrimary/90 backdrop-blur-md border-b border-brand-card transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <img src="image_548f9a.jpg" alt="Professeur Zin Eddine Logo" class="h-10 w-10 md:h-12 md:w-12 rounded-full border border-brand-accentPrimary object-cover">
+                    <span class="font-bold text-lg md:text-xl tracking-wider">
+                        <span class="lang-ar">زين الدين</span>
+                        <span class="lang-en">ZIN EDDINE</span>
+                    </span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex space-x-6 rtl:space-x-reverse items-center">
+                    <a href="#about" class="text-brand-text hover:text-brand-accentPrimary transition-colors text-sm font-bold">
+                        <span class="lang-ar">من أنا</span><span class="lang-en">About</span>
+                    </a>
+                    <a href="#subjects" class="text-brand-text hover:text-brand-accentPrimary transition-colors text-sm font-bold">
+                        <span class="lang-ar">المواد</span><span class="lang-en">Subjects</span>
+                    </a>
+                    <a href="#documents" class="text-brand-text hover:text-brand-accentPrimary transition-colors text-sm font-bold">
+                        <span class="lang-ar">الوثائق والدروس</span><span class="lang-en">Documents</span>
+                    </a>
+                    <a href="#methodology" class="text-brand-text hover:text-brand-accentPrimary transition-colors text-sm font-bold">
+                        <span class="lang-ar">المنهجية</span><span class="lang-en">Methodology</span>
+                    </a>
+                </div>
+
+                <!-- Actions (Contact & Lang) -->
+                <div class="hidden lg:flex items-center gap-4">
+                    <button onclick="toggleLanguage()" class="text-brand-textSecondary hover:text-white flex items-center gap-2 transition-colors font-bold">
+                        <i class="fa-solid fa-globe"></i>
+                        <span class="lang-ar">EN</span>
+                        <span class="lang-en">العربية</span>
+                    </button>
+                    <a href="#contact" class="px-5 py-2 bg-brand-card border border-brand-accentPrimary text-brand-accentPrimary rounded-full hover:bg-brand-accentPrimary hover:text-white transition-all text-sm font-bold">
+                        <span class="lang-ar">اتصل بنا</span><span class="lang-en">Contact Us</span>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="lg:hidden text-white text-2xl focus:outline-none" id="mobile-menu-btn">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-brand-bgSecondary border-b border-brand-card p-4 space-y-4">
+            <a href="#about" class="block text-brand-text hover:text-brand-accentPrimary font-bold"><span class="lang-ar">من أنا</span><span class="lang-en">About</span></a>
+            <a href="#subjects" class="block text-brand-text hover:text-brand-accentPrimary font-bold"><span class="lang-ar">المواد</span><span class="lang-en">Subjects</span></a>
+            <a href="#documents" class="block text-brand-text hover:text-brand-accentPrimary font-bold"><span class="lang-ar">الوثائق والدروس</span><span class="lang-en">Documents</span></a>
+            <a href="#methodology" class="block text-brand-text hover:text-brand-accentPrimary font-bold"><span class="lang-ar">المنهجية</span><span class="lang-en">Methodology</span></a>
+            <a href="#contact" class="block text-brand-text hover:text-brand-accentPrimary font-bold"><span class="lang-ar">اتصل بنا</span><span class="lang-en">Contact Us</span></a>
+            <button onclick="toggleLanguage()" class="block w-full text-left rtl:text-right text-brand-accentPrimary pt-2 border-t border-brand-card font-bold">
+                <i class="fa-solid fa-globe"></i> <span class="lang-ar">Switch to English</span><span class="lang-en">التبديل للعربية</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="relative pt-32 pb-16 md:pt-48 md:pb-32 overflow-hidden flex items-center justify-center min-h-[90vh]">
+        <div class="absolute inset-0 z-0 opacity-10 pointer-events-none flex justify-center items-center overflow-hidden">
+            <!-- Background Decorations -->
+            <i class="fa-solid fa-square-root-variable absolute top-1/4 left-5 md:left-10 text-4xl md:text-6xl text-brand-accentPrimary"></i>
+            <i class="fa-solid fa-atom absolute bottom-1/4 right-5 md:right-20 text-6xl md:text-8xl text-brand-accentSecondary"></i>
+            <i class="fa-solid fa-code absolute top-1/3 right-1/4 text-3xl md:text-5xl text-white"></i>
+        </div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tight mb-4 uppercase leading-tight">
+                <span class="lang-ar">الأستاذ <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-accentPrimary to-brand-accentSecondary">زين الدين</span></span>
+                <span class="lang-en">PROFESSEUR <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-accentPrimary to-brand-accentSecondary">ZIN EDDINE</span></span>
+            </h1>
+            <h2 class="text-lg sm:text-xl md:text-2xl text-brand-textSecondary mb-8 tracking-widest uppercase">
+                <span class="lang-ar">رياضيات • فيزياء • إعلام آلي</span>
+                <span class="lang-en">Mathematics • Physics • Informatics</span>
+            </h2>
+            <p class="text-xl sm:text-2xl md:text-3xl font-light mb-6 text-brand-text italic">
+                <span class="lang-ar">"الفهم. التدريب. النجاح."</span>
+                <span class="lang-en">"Understand. Practice. Succeed."</span>
+            </p>
+            <p class="max-w-2xl mx-auto text-brand-textSecondary mb-10 text-base sm:text-lg px-2">
+                <span class="lang-ar">مرافقة بيداغوجية حديثة لفهم العلوم، التطور بفعالية، والتحضير الاستراتيجي للامتحانات.</span>
+                <span class="lang-en">Modern educational support to understand sciences, progress effectively, and prepare strategically for exams.</span>
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="#documents" class="w-full sm:w-auto px-8 py-4 bg-brand-accentPrimary text-white rounded-full font-bold hover:bg-brand-accentSecondary transition-all shadow-[0_0_20px_rgba(0,183,255,0.3)]">
+                    <span class="lang-ar">تصفح الدروس والملخصات</span>
+                    <span class="lang-en">Browse Lessons & Summaries</span>
+                </a>
+                <a href="#subjects" class="w-full sm:w-auto px-8 py-4 bg-transparent border border-brand-textSecondary rounded-full font-bold hover:border-white transition-all text-center">
+                    <span class="lang-ar">المنهج الدراسي</span>
+                    <span class="lang-en">Curriculum</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="py-16 md:py-20 bg-brand-bgSecondary">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-12 items-center">
+                <div class="order-2 lg:order-1">
+                    <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold mb-6 text-brand-accentPrimary">
+                        <span class="lang-ar">من هو الأستاذ زين الدين؟</span>
+                        <span class="lang-en">Who is Prof. Zin Eddine?</span>
+                    </h2>
+                    <div class="space-y-4 text-brand-textSecondary leading-relaxed text-base sm:text-lg">
+                        <p class="lang-ar">أستاذ وصانع محتوى تعليمي جزائري متخصص في الرياضيات، الفيزياء، والإعلام الآلي.</p>
+                        <p class="lang-en">An Algerian educator and content creator specialized in Mathematics, Physics, and Informatics.</p>
+                        
+                        <p class="lang-ar">مهمتي هي تبسيط العلوم المعقدة. أنا لا أقدم مجرد قوانين للحفظ، بل أرافق التلميذ لفهم المفاهيم بعمق، وبناء عادات دراسية صحيحة للتحضير الاستراتيجي لشهادتي التعليم المتوسط (BEM) والبكالوريا (BAC).</p>
+                        <p class="lang-en">My mission is to demystify complex sciences. I don't just provide formulas to memorize; I guide students to deeply understand concepts and build effective study habits for the BEM and BAC exams.</p>
+                    </div>
+                </div>
+                
+                <div class="relative group order-1 lg:order-2">
+                    <div class="absolute inset-0 bg-gradient-to-r from-brand-accentPrimary to-brand-accentSecondary rounded-2xl blur opacity-25 group-hover:opacity-40 transition duration-500"></div>
+                    <div class="relative glass-card p-6 md:p-8 rounded-2xl">
+                        <div class="flex items-center gap-4 mb-6">
+                            <img src="image_548f9a.jpg" alt="PZ Logo" class="w-16 h-16 md:w-20 md:h-20 rounded-full border-2 border-brand-accentPrimary object-cover">
+                            <div>
+                                <h3 class="font-bold text-lg md:text-xl uppercase">
+                                    <span class="lang-ar">الأستاذ زين الدين</span>
+                                    <span class="lang-en">PROF. ZIN EDDINE</span>
+                                </h3>
+                                <p class="text-brand-accentPrimary font-bold tracking-widest text-sm md:text-base">BAC • BEM</p>
+                            </div>
+                        </div>
+                        <blockquote class="text-base md:text-lg italic text-brand-text border-l-4 rtl:border-l-0 rtl:border-r-4 border-brand-accentPrimary pl-4 rtl:pl-0 rtl:pr-4">
+                            <span class="lang-ar">"جعل العلوم أكثر وضوحاً، وأكثر منهجية لتكون في متناول الجميع."</span>
+                            <span class="lang-en">"Making sciences clearer, more accessible, and highly methodical."</span>
+                        </blockquote>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SUBJECTS SECTION (REAL CURRICULUM CONTENT) -->
+    <section id="subjects" class="py-16 md:py-20 bg-brand-bgPrimary">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 md:mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">
+                    <span class="lang-ar">محتوى المنهج الدراسي</span><span class="lang-en">Curriculum Content</span>
+                </h2>
+                <p class="text-brand-textSecondary max-w-2xl mx-auto">
+                    <span class="lang-ar">تغطية شاملة ومفصلة للمقرر الدراسي الجزائري للأطوار النهائية (BEM & BAC).</span>
+                    <span class="lang-en">Comprehensive coverage of the official Algerian curriculum for BEM & BAC levels.</span>
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                <!-- Math -->
+                <div class="glass-card p-6 md:p-8 rounded-2xl hover:-translate-y-2 transition-transform duration-300">
+                    <div class="w-14 h-14 bg-brand-card rounded-xl flex items-center justify-center mb-6 text-brand-accentPrimary text-2xl">
+                        <i class="fa-solid fa-square-root-variable"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-6 uppercase">
+                        <span class="lang-ar">الرياضيات</span><span class="lang-en">Mathematics</span>
+                    </h3>
+                    <div class="space-y-4 text-sm text-brand-textSecondary">
+                        <div>
+                            <span class="text-white font-bold block mb-1">BAC (البكالوريا):</span>
+                            <ul class="list-disc list-inside space-y-1">
+                                <li class="lang-ar">الدوال (الأسية، اللوغاريتمية، الأصلية)</li>
+                                <li class="lang-en">Functions (Exponential, Logarithmic)</li>
+                                <li class="lang-ar">المتتاليات العددية وحساب التكامل</li>
+                                <li class="lang-en">Numerical Sequences & Integrals</li>
+                                <li class="lang-ar">الأعداد المركبة والاحتمالات</li>
+                                <li class="lang-en">Complex Numbers & Probability</li>
+                                <li class="lang-ar">الهندسة في الفضاء (للشعب العلمية)</li>
+                                <li class="lang-en">Space Geometry (Science Streams)</li>
+                            </ul>
+                        </div>
+                        <div class="pt-2 border-t border-brand-accentPrimary/20">
+                            <span class="text-white font-bold block mb-1">BEM (الرابعة متوسط):</span>
+                            <ul class="list-disc list-inside space-y-1">
+                                <li class="lang-ar">الدوال الخطية والتآلفية</li>
+                                <li class="lang-en">Linear & Affine Functions</li>
+                                <li class="lang-ar">نظريات طالس وفيثاغورس</li>
+                                <li class="lang-en">Thales & Pythagoras Theorems</li>
+                                <li class="lang-ar">المعادلات والمتراجحات والأشعة</li>
+                                <li class="lang-en">Equations & Vectors</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Physics -->
+                <div class="glass-card p-6 md:p-8 rounded-2xl hover:-translate-y-2 transition-transform duration-300">
+                    <div class="w-14 h-14 bg-brand-card rounded-xl flex items-center justify-center mb-6 text-brand-accentSecondary text-2xl">
+                        <i class="fa-solid fa-atom"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-6 uppercase">
+                        <span class="lang-ar">الفيزياء</span><span class="lang-en">Physics</span>
+                    </h3>
+                    <div class="space-y-4 text-sm text-brand-textSecondary">
+                        <div>
+                            <span class="text-white font-bold block mb-1">BAC (البكالوريا):</span>
+                            <ul class="list-disc list-inside space-y-1">
+                                <li class="lang-ar">تطور جملة ميكانيكية (قوانين نيوتن)</li>
+                                <li class="lang-en">Mechanics & Newton's Laws</li>
+                                <li class="lang-ar">الظواهر الكهربائية (RC, RL, RLC)</li>
+                                <li class="lang-en">Electrical Circuits (RC, RL, RLC)</li>
+                                <li class="lang-ar">التحولات النووية والإشعاعات</li>
+                                <li class="lang-en">Nuclear Transformations</li>
+                                <li class="lang-ar">الأحماض والأسس وتفاعل الأسترة</li>
+                                <li class="lang-en">Acids, Bases & Esterification</li>
+                            </ul>
+                        </div>
+                        <div class="pt-2 border-t border-brand-accentSecondary/20">
+                            <span class="text-white font-bold block mb-1">BEM (الرابعة متوسط):</span>
+                            <ul class="list-disc list-inside space-y-1">
+                                <li class="lang-ar">المادة وتحولاتها (المحاليل الشاردية)</li>
+                                <li class="lang-en">Matter Transformations</li>
+                                <li class="lang-ar">الظواهر الميكانيكية (القوة والحركة)</li>
+                                <li class="lang-en">Mechanical Phenomena</li>
+                                <li class="lang-ar">الظواهر الكهربائية والضوئية</li>
+                                <li class="lang-en">Electrical & Optical Phenomena</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Informatics -->
+                <div class="glass-card p-6 md:p-8 rounded-2xl hover:-translate-y-2 transition-transform duration-300">
+                    <div class="w-14 h-14 bg-brand-card rounded-xl flex items-center justify-center mb-6 text-white text-2xl">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-6 uppercase">
+                        <span class="lang-ar">الإعلام الآلي</span><span class="lang-en">Informatics</span>
+                    </h3>
+                    <div class="space-y-4 text-sm text-brand-textSecondary">
+                        <div>
+                            <span class="text-white font-bold block mb-1">الثانوي (High School):</span>
+                            <ul class="list-disc list-inside space-y-1">
+                                <li class="lang-ar">الخوارزميات وهياكل البيانات</li>
+                                <li class="lang-en">Algorithms & Data Structures</li>
+                                <li class="lang-ar">أساسيات البرمجة (Pascal / C)</li>
+                                <li class="lang-en">Programming Basics (Pascal / C)</li>
+                                <li class="lang-ar">تصميم صفحات الويب (HTML/CSS)</li>
+                                <li class="lang-en">Web Design Fundamentals</li>
+                                <li class="lang-ar">قواعد البيانات والشبكات</li>
+                                <li class="lang-en">Databases & Computer Networks</li>
+                            </ul>
+                        </div>
+                        <div class="pt-2 border-t border-white/20">
+                            <span class="text-white font-bold block mb-1">المهارات المرافقة:</span>
+                            <ul class="list-disc list-inside space-y-1">
+                                <li class="lang-ar">الثقافة الرقمية وتكنولوجيا المعلومات</li>
+                                <li class="lang-en">Digital Culture & IT</li>
+                                <li class="lang-ar">التعامل مع البرامج التعليمية</li>
+                                <li class="lang-en">Using Educational Software</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW SECTION: DOCUMENTS & SUMMARIES -->
+    <section id="documents" class="py-16 md:py-20 bg-brand-bgSecondary border-t border-b border-brand-card">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-12 text-center md:text-left rtl:md:text-right">
+                <div class="mb-6 md:mb-0">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-2">
+                        <span class="lang-ar">الوثائق، الملخصات والدروس</span>
+                        <span class="lang-en">Documents, Summaries & Lessons</span>
+                    </h2>
+                    <p class="text-brand-textSecondary text-sm md:text-base">
+                        <span class="lang-ar">حمل الملفات، التمارين، والملخصات بصيغة PDF مباشرة.</span>
+                        <span class="lang-en">Download PDF files, exercises, and summaries directly.</span>
+                    </p>
+                </div>
+                <a href="#documents" class="px-6 py-2 bg-brand-card border border-brand-textSecondary text-white rounded-full hover:border-brand-accentPrimary transition-colors text-sm font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-folder-open"></i>
+                    <span class="lang-ar">تصفح كل المجلدات</span>
+                    <span class="lang-en">Browse All Folders</span>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+                <!-- Doc 1 -->
+                <div class="bg-brand-bgPrimary border border-brand-card p-5 rounded-xl hover:border-brand-accentPrimary/50 transition-all group flex flex-col justify-between h-full">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="w-10 h-10 bg-red-500/10 text-red-500 rounded-lg flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-file-pdf"></i>
+                            </div>
+                            <span class="text-xs font-bold bg-brand-card px-2 py-1 rounded text-brand-textSecondary">BAC</span>
+                        </div>
+                        <h4 class="font-bold text-white mb-2 line-clamp-2">
+                            <span class="lang-ar">ملخص شامل: الدوال الأسية واللوغاريتمية</span>
+                            <span class="lang-en">Comprehensive Summary: Exponential & Logarithmic Functions</span>
+                        </h4>
+                        <p class="text-xs text-brand-textSecondary mb-4">Mathématiques • 2.4 MB</p>
+                    </div>
+                    <a href="#" class="w-full block text-center py-2 bg-brand-card hover:bg-brand-accentPrimary text-white rounded transition-colors text-sm font-bold">
+                        <i class="fa-solid fa-download ml-1 rtl:ml-0 rtl:mr-1"></i> 
+                        <span class="lang-ar">تحميل الملف</span><span class="lang-en">Download File</span>
+                    </a>
+                </div>
+
+                <!-- Doc 2 -->
+                <div class="bg-brand-bgPrimary border border-brand-card p-5 rounded-xl hover:border-brand-accentSecondary/50 transition-all group flex flex-col justify-between h-full">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="w-10 h-10 bg-red-500/10 text-red-500 rounded-lg flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-file-pdf"></i>
+                            </div>
+                            <span class="text-xs font-bold bg-brand-card px-2 py-1 rounded text-brand-textSecondary">BAC</span>
+                        </div>
+                        <h4 class="font-bold text-white mb-2 line-clamp-2">
+                            <span class="lang-ar">سلسلة تمارين: التحولات النووية مع الحل</span>
+                            <span class="lang-en">Exercise Series: Nuclear Transformations with Solutions</span>
+                        </h4>
+                        <p class="text-xs text-brand-textSecondary mb-4">Physique • 1.8 MB</p>
+                    </div>
+                    <a href="#" class="w-full block text-center py-2 bg-brand-card hover:bg-brand-accentSecondary hover:text-brand-bgPrimary text-white rounded transition-colors text-sm font-bold">
+                        <i class="fa-solid fa-download ml-1 rtl:ml-0 rtl:mr-1"></i> 
+                        <span class="lang-ar">تحميل الملف</span><span class="lang-en">Download File</span>
+                    </a>
+                </div>
+
+                <!-- Doc 3 -->
+                <div class="bg-brand-bgPrimary border border-brand-card p-5 rounded-xl hover:border-brand-accentPrimary/50 transition-all group flex flex-col justify-between h-full">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="w-10 h-10 bg-red-500/10 text-red-500 rounded-lg flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-file-pdf"></i>
+                            </div>
+                            <span class="text-xs font-bold bg-brand-card px-2 py-1 rounded text-brand-textSecondary">BEM</span>
+                        </div>
+                        <h4 class="font-bold text-white mb-2 line-clamp-2">
+                            <span class="lang-ar">ملخص وحدة: المادة وتحولاتها</span>
+                            <span class="lang-en">Unit Summary: Matter Transformations</span>
+                        </h4>
+                        <p class="text-xs text-brand-textSecondary mb-4">Physique • 3.1 MB</p>
+                    </div>
+                    <a href="#" class="w-full block text-center py-2 bg-brand-card hover:bg-brand-accentPrimary text-white rounded transition-colors text-sm font-bold">
+                        <i class="fa-solid fa-download ml-1 rtl:ml-0 rtl:mr-1"></i> 
+                        <span class="lang-ar">تحميل الملف</span><span class="lang-en">Download File</span>
+                    </a>
+                </div>
+
+                <!-- Doc 4 -->
+                <div class="bg-brand-bgPrimary border border-brand-card p-5 rounded-xl hover:border-gray-400 transition-all group flex flex-col justify-between h-full">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="w-10 h-10 bg-blue-500/10 text-blue-500 rounded-lg flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-file-word"></i>
+                            </div>
+                            <span class="text-xs font-bold bg-brand-card px-2 py-1 rounded text-brand-textSecondary">AS</span>
+                        </div>
+                        <h4 class="font-bold text-white mb-2 line-clamp-2">
+                            <span class="lang-ar">دليل الخوارزميات وهياكل البيانات الأساسية</span>
+                            <span class="lang-en">Guide to Basic Algorithms & Data Structures</span>
+                        </h4>
+                        <p class="text-xs text-brand-textSecondary mb-4">Informatique • 1.2 MB</p>
+                    </div>
+                    <a href="#" class="w-full block text-center py-2 bg-brand-card hover:bg-white hover:text-black text-white rounded transition-colors text-sm font-bold">
+                        <i class="fa-solid fa-download ml-1 rtl:ml-0 rtl:mr-1"></i> 
+                        <span class="lang-ar">تحميل الملف</span><span class="lang-en">Download File</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- METHODOLOGY -->
+    <section id="methodology" class="py-16 md:py-20 bg-brand-bgPrimary">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl md:text-4xl font-bold mb-12 md:mb-16 text-center">
+                <span class="lang-ar">منهجية ROAD TO 20/20</span>
+                <span class="lang-en">ROAD TO 20/20 Methodology</span>
+            </h2>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Steps Arrays -->
+                <div class="relative pl-8 rtl:pr-8 rtl:pl-0 border-l-2 rtl:border-l-0 rtl:border-r-2 border-brand-card">
+                    <div class="absolute -left-[17px] rtl:-right-[17px] top-0 bg-brand-bgPrimary border-2 border-brand-accentPrimary text-brand-accentPrimary w-8 h-8 rounded-full flex items-center justify-center font-bold">1</div>
+                    <h4 class="text-xl font-bold mb-2 uppercase">
+                        <span class="lang-ar">الفهم (Comprendre)</span><span class="lang-en">Understand</span>
+                    </h4>
+                    <p class="text-brand-textSecondary text-sm">
+                        <span class="lang-ar">استيعاب المفهوم العلمي بعمق قبل محاولة حفظه.</span>
+                        <span class="lang-en">Deeply grasp the scientific concept before memorizing it.</span>
+                    </p>
+                </div>
+
+                <div class="relative pl-8 rtl:pr-8 rtl:pl-0 border-l-2 rtl:border-l-0 rtl:border-r-2 border-brand-card">
+                    <div class="absolute -left-[17px] rtl:-right-[17px] top-0 bg-brand-bgPrimary border-2 border-brand-accentPrimary text-brand-accentPrimary w-8 h-8 rounded-full flex items-center justify-center font-bold">2</div>
+                    <h4 class="text-xl font-bold mb-2 uppercase">
+                        <span class="lang-ar">الهيكلة (Structurer)</span><span class="lang-en">Structure</span>
+                    </h4>
+                    <p class="text-brand-textSecondary text-sm">
+                        <span class="lang-ar">تنظيم الدرس في أفكار رئيسية وخرائط ذهنية واضحة.</span>
+                        <span class="lang-en">Organize the lesson into clear main ideas and mind maps.</span>
+                    </p>
+                </div>
+
+                <div class="relative pl-8 rtl:pr-8 rtl:pl-0 border-l-2 rtl:border-l-0 rtl:border-r-2 border-brand-card">
+                    <div class="absolute -left-[17px] rtl:-right-[17px] top-0 bg-brand-bgPrimary border-2 border-brand-accentPrimary text-brand-accentPrimary w-8 h-8 rounded-full flex items-center justify-center font-bold">3</div>
+                    <h4 class="text-xl font-bold mb-2 uppercase">
+                        <span class="lang-ar">التطبيق (Appliquer)</span><span class="lang-en">Apply</span>
+                    </h4>
+                    <p class="text-brand-textSecondary text-sm">
+                        <span class="lang-ar">التدريب من خلال تمارين متدرجة الصعوبة.</span>
+                        <span class="lang-en">Practice through progressively difficult exercises.</span>
+                    </p>
+                </div>
+
+                <div class="relative pl-8 rtl:pr-8 rtl:pl-0 border-l-2 rtl:border-l-0 rtl:border-r-2 border-brand-card">
+                    <div class="absolute -left-[17px] rtl:-right-[17px] top-0 bg-brand-bgPrimary border-2 border-brand-accentPrimary text-brand-accentPrimary w-8 h-8 rounded-full flex items-center justify-center font-bold">4</div>
+                    <h4 class="text-xl font-bold mb-2 uppercase">
+                        <span class="lang-ar">التحليل (Analyser)</span><span class="lang-en">Analyze</span>
+                    </h4>
+                    <p class="text-brand-textSecondary text-sm">
+                        <span class="lang-ar">فهم سبب صحة أو خطأ كل إجابة بدقة.</span>
+                        <span class="lang-en">Understand precisely why an answer is right or wrong.</span>
+                    </p>
+                </div>
+
+                <div class="relative pl-8 rtl:pr-8 rtl:pl-0 border-l-2 rtl:border-l-0 rtl:border-r-2 border-brand-card">
+                    <div class="absolute -left-[17px] rtl:-right-[17px] top-0 bg-brand-bgPrimary border-2 border-brand-accentPrimary text-brand-accentPrimary w-8 h-8 rounded-full flex items-center justify-center font-bold">5</div>
+                    <h4 class="text-xl font-bold mb-2 uppercase">
+                        <span class="lang-ar">التصحيح (Corriger)</span><span class="lang-en">Correct</span>
+                    </h4>
+                    <p class="text-brand-textSecondary text-sm">
+                        <span class="lang-ar">تحديد الأخطاء المتكررة والعمل على التخلص منها.</span>
+                        <span class="lang-en">Identify recurring mistakes and work to eliminate them.</span>
+                    </p>
+                </div>
+
+                <div class="relative pl-8 rtl:pr-8 rtl:pl-0 border-l-2 rtl:border-l-0 rtl:border-r-2 border-brand-card">
+                    <div class="absolute -left-[17px] rtl:-right-[17px] top-0 bg-brand-bgPrimary border-2 border-brand-accentPrimary text-brand-accentPrimary w-8 h-8 rounded-full flex items-center justify-center font-bold">6</div>
+                    <h4 class="text-xl font-bold mb-2 uppercase">
+                        <span class="lang-ar">الإتقان (Maîtriser)</span><span class="lang-en">Master</span>
+                    </h4>
+                    <p class="text-brand-textSecondary text-sm">
+                        <span class="lang-ar">القدرة على الحل باستقلالية تامة تحت ظروف الامتحان.</span>
+                        <span class="lang-en">Ability to solve independently under strict exam conditions.</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TARGET AUDIENCES -->
+    <section class="py-16 md:py-20 bg-brand-bgSecondary">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                <!-- Students -->
+                <div class="bg-brand-bgPrimary p-6 md:p-8 rounded-2xl border border-brand-card h-full">
+                    <i class="fa-solid fa-users text-4xl text-brand-accentPrimary mb-4"></i>
+                    <h3 class="text-xl md:text-2xl font-bold mb-4">
+                        <span class="lang-ar">للتلاميذ</span><span class="lang-en">For Students</span>
+                    </h3>
+                    <ul class="space-y-4 text-sm md:text-base text-brand-textSecondary">
+                        <li><span class="lang-ar">📍 لا أفهم الدرس &larr; شروحات مبسطة</span><span class="lang-en">📍 Don't understand? &larr; Simplified lessons</span></li>
+                        <li><span class="lang-ar">📍 أفهم لكن لا أستطيع الحل &larr; تمارين منهجية</span><span class="lang-en">📍 Can't solve? &larr; Methodical exercises</span></li>
+                        <li><span class="lang-ar">📍 أرتكب أخطاء كثيرة &larr; تحليل الأخطاء</span><span class="lang-en">📍 Many mistakes? &larr; Error analysis</span></li>
+                    </ul>
+                </div>
+
+                <!-- Parents -->
+                <div class="bg-brand-bgPrimary p-6 md:p-8 rounded-2xl border border-brand-card h-full">
+                    <i class="fa-solid fa-user-shield text-4xl text-brand-accentSecondary mb-4"></i>
+                    <h3 class="text-xl md:text-2xl font-bold mb-4">
+                        <span class="lang-ar">للأولياء</span><span class="lang-en">For Parents</span>
+                    </h3>
+                    <p class="text-brand-textSecondary text-sm md:text-base mb-4">
+                        <span class="lang-ar">نساعد أبناءكم على بناء الاستقلالية، التنظيم، والممارسة المستمرة للتحضير الجيد.</span>
+                        <span class="lang-en">We help your children build autonomy, organization, and consistent practice for optimal prep.</span>
+                    </p>
+                    <p class="text-white italic border-l-2 rtl:border-l-0 rtl:border-r-2 border-brand-accentSecondary pl-4 rtl:pr-4 text-sm">
+                        <span class="lang-ar">"الهدف ليس النقطة فقط، بل بناء منهجية عمل مستدامة."</span>
+                        <span class="lang-en">"The goal isn't just the grade, but building a sustainable work method."</span>
+                    </p>
+                </div>
+
+                <!-- Schools & Institutions (MODIFIED WITH WHATSAPP LINK) -->
+                <div class="bg-gradient-to-b from-[#0A192A] to-[#042416] p-6 md:p-8 rounded-2xl border border-green-500/30 h-full flex flex-col justify-between">
+                    <div>
+                        <i class="fa-brands fa-whatsapp text-4xl text-green-400 mb-4"></i>
+                        <h3 class="text-xl md:text-2xl font-bold mb-4 text-white">
+                            <span class="lang-ar">للمؤسسات المدرسية</span><span class="lang-en">For Schools</span>
+                        </h3>
+                        <p class="text-brand-textSecondary text-sm md:text-base mb-6">
+                            <span class="lang-ar">ورشات بيداغوجية، حصص منهجية، ومحتوى تعليمي. تواصل معنا مباشرة عبر واتساب لمناقشة فرص التعاون.</span>
+                            <span class="lang-en">Pedagogical workshops and methodology sessions. Contact us directly via WhatsApp to discuss collaboration.</span>
+                        </p>
+                    </div>
+                    <!-- REPLACE '213000000000' WITH YOUR ACTUAL PHONE NUMBER -->
+                    <a href="https://wa.me/213557233582" target="_blank" class="flex items-center justify-center gap-2 px-6 py-3 bg-green-500 text-white font-bold rounded-lg hover:bg-green-600 transition-colors text-sm w-full text-center mt-auto shadow-[0_0_15px_rgba(34,197,94,0.3)]">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span class="lang-ar">تواصل معي عبر واتساب</span><span class="lang-en">Contact via WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT (Regular Form) -->
+    <section id="contact" class="py-16 md:py-20 bg-brand-bgPrimary">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-brand-bgSecondary border border-brand-card rounded-3xl p-6 md:p-12 shadow-2xl">
+                <div class="text-center mb-10">
+                    <i class="fa-solid fa-envelope-open-text text-4xl md:text-5xl text-brand-accentPrimary mb-4"></i>
+                    <h2 class="text-2xl md:text-3xl font-bold mb-2">
+                        <span class="lang-ar">لنبنِ شيئاً مفيداً للتلاميذ</span>
+                        <span class="lang-en">Let's build something useful for students</span>
+                    </h2>
+                    <p class="text-brand-textSecondary text-sm md:text-base">
+                        <span class="lang-ar">استفسارات • طلبات المدارس • شراكات</span>
+                        <span class="lang-en">Inquiries • School Requests • Partnerships</span>
+                    </p>
+                </div>
+                
+                <form class="space-y-6" onsubmit="event.preventDefault();">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-brand-textSecondary mb-2"><span class="lang-ar">الاسم الكامل</span><span class="lang-en">Full Name</span></label>
+                            <input type="text" class="w-full bg-brand-bgPrimary border border-brand-card rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-accentPrimary transition-colors" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-brand-textSecondary mb-2"><span class="lang-ar">البريد الإلكتروني</span><span class="lang-en">Email</span></label>
+                            <input type="email" class="w-full bg-brand-bgPrimary border border-brand-card rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-accentPrimary transition-colors" required>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-brand-textSecondary mb-2"><span class="lang-ar">الرسالة</span><span class="lang-en">Message</span></label>
+                        <textarea rows="4" class="w-full bg-brand-bgPrimary border border-brand-card rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-accentPrimary transition-colors" required></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-brand-accentPrimary hover:bg-brand-accentSecondary text-white font-bold py-4 rounded-lg transition-colors">
+                        <span class="lang-ar">إرسال الرسالة</span><span class="lang-en">Send Message</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-brand-bgSecondary border-t border-brand-card pt-12 pb-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center md:text-left rtl:md:text-right">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div>
+                    <h3 class="font-bold text-2xl uppercase tracking-widest text-brand-accentPrimary">PZ</h3>
+                    <p class="text-brand-textSecondary text-sm md:text-base mt-2">
+                        <span class="lang-ar">الأستاذ زين الدين | رياضيات • فيزياء • إعلام آلي</span>
+                        <span class="lang-en">Prof. Zin Eddine | Math • Physics • Informatics</span>
+                    </p>
+                </div>
+                <div class="flex space-x-6 rtl:space-x-reverse text-2xl">
+                    <a href="https://instagram.com/professeur_zin_eddine" target="_blank" class="text-brand-textSecondary hover:text-brand-accentPrimary transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="text-brand-textSecondary hover:text-brand-accentPrimary transition-colors"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" class="text-brand-textSecondary hover:text-brand-accentPrimary transition-colors"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="mt-8 border-t border-brand-card pt-6 text-sm text-brand-textSecondary text-center flex flex-col md:flex-row justify-center items-center gap-2">
+                <span class="lang-ar">&copy; 2026 الأستاذ زين الدين. جميع الحقوق محفوظة.</span>
+                <span class="lang-en">&copy; 2026 Professeur Zin Eddine. All rights reserved.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE SCRIPTS -->
+    <script>
+        // --- Language Toggle Logic ---
+        function toggleLanguage() {
+            const htmlTag = document.documentElement;
+            const currentLang = htmlTag.getAttribute('lang');
+            
+            if (currentLang === 'ar') {
+                htmlTag.setAttribute('lang', 'en');
+                htmlTag.setAttribute('dir', 'ltr');
+            } else {
+                htmlTag.setAttribute('lang', 'ar');
+                htmlTag.setAttribute('dir', 'rtl');
+            }
+        }
+
+        // --- Mobile Menu Toggle ---
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on click link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
